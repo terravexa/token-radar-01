@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Token Radar: pre-token protocols ranked by implied value</title>
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<header class="top">
+  <div>
+    <h1>Token Radar</h1>
+    <p class="sub">Pre-token protocols, ranked by what a launch would be worth &mdash; and how to farm each one.</p>
+  </div>
+  <div class="meta" id="meta"></div>
+</header>
+
+<section class="controls" aria-label="Board controls">
+  <input id="q" type="search" placeholder="Search a protocol&hellip;" aria-label="Search protocols">
+  <select id="cat" aria-label="Filter by category"><option value="">All categories</option></select>
+  <div class="scopes" role="group" aria-label="Board scope">
+    <button data-scope="all" class="on">All 200</button>
+    <button data-scope="watchlist">Watchlist</button>
+    <button data-scope="early">Early finds</button>
+    <button data-scope="live">Live tokens</button>
+  </div>
+</section>
+
+<section id="detail" class="detail" hidden></section>
+
+<main>
+  <table id="board">
+    <thead>
+      <tr>
+        <th data-sort="rank">#</th>
+        <th data-sort="name">Protocol</th>
+        <th data-sort="category">Category</th>
+        <th data-sort="chains">Chains</th>
+        <th data-sort="tvl_usd" class="num">TVL</th>
+        <th data-sort="change_7d" class="num">7d</th>
+        <th data-sort="age_days" class="num">Age</th>
+        <th data-sort="implied_value_usd" class="num">Implied value</th>
+        <th data-sort="multiple" class="num">&times;TVL</th>
+      </tr>
+    </thead>
+    <tbody id="rows"></tbody>
+  </table>
+  <p id="count" class="count"></p>
+</main>
+
+<section class="model" id="model">
+  <h2>How the value is calculated</h2>
+  <p>Every row is scored by the same formula, from the snapshot&rsquo;s own figures only. No protocol name is special-cased.</p>
+  <p class="formula">implied value = TVL &times; category multiple &times; 0.5 &times; growth multiplier &times; maturity multiplier</p>
+  <ul>
+    <li><strong>Category multiple:</strong> the median market-cap-to-TVL ratio of the token-bearing protocols in the same category (at least 5 of them), otherwise the median over all token-bearing protocols. A new listing is haircut to half its seasoned comparables.</li>
+    <li><strong>Growth multiplier:</strong> 1 + (7-day TVL change, clamped to &minus;60%..+120%) &times; 0.5.</li>
+    <li><strong>Maturity multiplier:</strong> 0.7 + up to 0.3 for how long the protocol has run with no token (capped at 3 years; 1 year when the listing date is unknown).</li>
+  </ul>
+  <h3>Comparables by category</h3>
+  <table class="comp"><thead><tr><th>Category</th><th class="num">Protocols</th><th class="num">Median mcap / TVL</th></tr></thead><tbody id="comp"></tbody></table>
+  <p class="note">The watchlist is a floor, never a ceiling: the board also ranks 160 pre-token protocols below the $50M floor, by TVL. A protocol is called pre-token only because its record shows no token &mdash; that is not proof it has none, and nothing here predicts whether or when a token is issued. Farm steps are positions that would count if a launch happens, not a promise of one.</p>
+</section>
+
+<footer>
+  <p id="src"></p>
+</footer>
+<script src="../data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
